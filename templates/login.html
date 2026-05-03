@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<main class="sheet">
+  <h1>Login</h1>
+  <p class="muted">New here? <a href="/register">Create account</a></p>
+  <form id="login-form">
+    <label>Email <input type="email" name="email" required autocomplete="username" /></label>
+    <label>Password <input type="password" name="password" required autocomplete="current-password" /></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <p id="msg" class="msg" aria-live="polite"></p>
+  <nav><a href="/">Home</a></nav>
+</main>
+<script type="module" src="{% static 'js/api.js' %}"></script>
+<script type="module" src="{% static 'js/login.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: backend_role
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      PORT: '3000'
+      DEBUG: '0'
+      DATABASE_URL: postgres://postgres:postgres@db:5432/backend_role
+      DJANGO_SECRET_KEY: django_prod_change_me
+      JWT_SECRET: django_jwt_change_me
+      REDIS_URL: redis://redis:6379
+    ports:
+      - '3000:3000'
+
+volumes:
+  pgdata:

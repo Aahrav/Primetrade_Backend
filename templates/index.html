@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<main class="sheet">
+  <h1>Task manager (Django + DRF)</h1>
+  <p>This UI is Django templates calling the REST API under <code>/api/v1</code> on the same host.</p>
+  <nav>
+    <a href="/register">Register</a>
+    <a href="/login">Login</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/api-docs/">Swagger</a>
+  </nav>
+</main>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<main class="sheet wide">
+  <header class="dash-head">
+    <div>
+      <h1>Your tasks</h1>
+      <p id="user-line" class="muted"></p>
+    </div>
+    <button type="button" id="logout">Logout</button>
+  </header>
+
+  <section class="card">
+    <h2>Create task</h2>
+    <form id="create-form">
+      <label>Title <input type="text" name="title" required /></label>
+      <label>Description <textarea name="description" rows="3"></textarea></label>
+      <button type="submit">Create</button>
+    </form>
+    <p id="create-msg" class="msg" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Existing tasks</h2>
+    <p id="list-msg" class="msg" aria-live="polite"></p>
+    <div id="task-list"></div>
+  </section>
+
+  <template id="task-row-template">
+    <article class="task-card" data-task-id="">
+      <header>
+        <input class="title" type="text" aria-label="Title" />
+        <select class="status" aria-label="Status">
+          <option value="pending">pending</option>
+          <option value="done">done</option>
+        </select>
+      </header>
+      <textarea class="description" placeholder="Description" rows="2"></textarea>
+      <div class="actions">
+        <button type="button" class="save">Save changes</button>
+        <button type="button" class="delete muted-link">Delete</button>
+      </div>
+    </article>
+  </template>
+  <nav><a href="/">Home</a></nav>
+</main>
+<script type="module" src="{% static 'js/api.js' %}"></script>
+<script type="module" src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
